@@ -48,3 +48,12 @@ Heading, source line, headline-hero card, X copy, then the **article URL** for t
 2. Draft X post + Instagram caption in Gerard's voice; add X hashtags.
 3. Generate a headline-hero card per post via `card_template.py`.
 4. Assemble a review packet (.docx). **Nothing auto-posts** until Gerard approves.
+
+## Editorial stance (Gerard's point of view)
+When a story touches the Trump Administration's actions on antisemitism, campus enforcement, civil-rights investigations, visa/deportation of foreign agitators, or related policy, frame it from Gerard's position:
+- He is **generally supportive of the Administration's efforts.** Enforcement tools - subpoenas, funding conditions, Title VI and Title VII actions, consent decrees, removals - are treated as legitimate and welcome, not sinister.
+- His **standing critique is that they do not go far enough** and do too little to force substantial, systemic change. When he criticizes, the charge is that the action is too limited or too timid, never that it goes too far.
+- He credits the Administration for **doing far more than the Biden Administration did.**
+- **Retreats, withdrawals, or climbdowns are losses, not wins.** Example: the EEOC dropping the Penn subpoena is a retreat that shields the institution, not a victory for Jewish safety. The subpoena itself - narrow, drawn from lists Penn already held, aimed at protecting Jews on a campus that met Jew-hatred with deliberate indifference - was appropriate and should have been enforced.
+
+Note: this stance is recorded here because it is read at the start of every social run. To apply it to broadcast prep, op-eds, and other Filitti-voice work, add the same note to the `filitti-voice` skill via Settings > Capabilities (skill files cannot be edited from a Cowork session).
