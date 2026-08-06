@@ -57,3 +57,9 @@ When a story touches the Trump Administration's actions on antisemitism, campus 
 - **Retreats, withdrawals, or climbdowns are losses, not wins.** Example: the EEOC dropping the Penn subpoena is a retreat that shields the institution, not a victory for Jewish safety. The subpoena itself - narrow, drawn from lists Penn already held, aimed at protecting Jews on a campus that met Jew-hatred with deliberate indifference - was appropriate and should have been enforced.
 
 Note: this stance is recorded here because it is read at the start of every social run. To apply it to broadcast prep, op-eds, and other Filitti-voice work, add the same note to the `filitti-voice` skill via Settings > Capabilities (skill files cannot be edited from a Cowork session).
+
+## Voice edits learned (from Gerard's own published changes)
+Apply these to future drafts so they land closer to final.
+
+- **Cut softening concessions in short social posts.** On the CAIR post (Aug 3, 2026) Gerard deleted the sentence "Those questions deserve a fair hearing, and they will get one." Go straight from the opponent's move to the rebuttal. Keep a steelman/concession only when it is load-bearing; default to cutting the fairness caveat in social posts.
+- **"follow suit" over "follow."** He changed "every other state should follow" to "follow suit."
