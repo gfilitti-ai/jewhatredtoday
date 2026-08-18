@@ -31,6 +31,17 @@ Heading, source line, headline-hero card, X copy, then the **article URL** for t
 - All deliverables (the .docx packet and every card PNG) go in **`~/Downloads/Claude-Social Media/`**. Do not write render byproducts or temp files there.
 - **Every output filename must carry a run timestamp `YYYY-MM-DD-HHMM` (ET)** so nothing ever overwrites a previous file. Examples: `card_uk_irgc_2026-07-14-0805.png`, `Social Post Drafts - Personal - 2026-07-14-0805.docx`. This applies to anything that would otherwise share a name.
 
+## READY files (ALWAYS save the finished post to disk)
+As soon as a post's copy and card are finalized - before or regardless of whether staging to X succeeds - write a plain-text READY file so any session (or Gerard) can stage it later, even if the browser tools fail.
+- Location + name: `~/Downloads/Claude-Social Media/<slug>-post-READY-<YYYY-MM-DD-HHMM>.txt`.
+- Contents, in this order:
+  1. A one-line header: personal account, X thread draft, do not re-draft / do not ask about format, follow this standards file.
+  2. `=== MAIN POST ===` then the exact final X copy (including hashtags).
+  3. `=== CARD IMAGE (attach to main post) ===` then the full path to the card PNG.
+  4. `=== REPLY URL (second post) ===` then the article URL.
+  5. For batch posts, also `=== INSTAGRAM CAPTION ===` with the IG version.
+- Never let a finished post live only in chat. The READY file is the durable source of truth; staging to X is just delivery.
+
 ## Schedule
 - Runs automatically at **10:00 AM and 3:00 PM ET daily** (scheduled task `social-post-drafts`).
 
@@ -38,6 +49,7 @@ Heading, source line, headline-hero card, X copy, then the **article URL** for t
 - When Gerard drops in an article URL, build a post from just that article (no feed needed): read the article (use the Chrome connection for paywalled sites like NYT, where his logged-in session sees the full text), verify the facts, then produce the X post + Instagram caption + hashtags + a headline-hero card, with the article URL as the reply.
 - **Default action: stage as an X thread draft** (same as the batches) - never publish unless Gerard says "publish this one" for that specific post.
 - Save the card (and any packet) into `~/Downloads/Claude-Social Media/` with a timestamped filename.
+- **Write the READY file first, then stage.** The moment the copy and card are final, save the `-READY.txt` file (see "READY files" above). Only then attempt to stage to X. If staging fails, the finished post is already safe on disk and can be staged from any session.
 
 ## X staging (unattended)
 - After building the packet, each selected story is staged as an X **thread draft**: main post = commentary + hashtags + headline-hero card; second post (reply) = the article URL. Saved as a draft, **never published**.
