@@ -132,6 +132,14 @@ RELEVANCE_KW = [
     "jewish institution", "jewish home", "rabbi",
 ]
 
+# Hard kill list for specific old stories that defeat the age gate: a search feed can
+# list an old article under a fresh date, so its "publish date" looks current.
+# Case-insensitive substrings, matched against the headline and the decoded link.
+BLOCKED_STORIES = [
+    # December 14, 2025 Bondi Beach attack, re-served by Bing dated December 2026:
+    "telesurenglish.net/sydney-terrorist-attack",
+]
+
 SYSTEM = """\
 You are the editor of "Jew-hatred Today", a no-frills news aggregator that tracks \
 antisemitism and anti-Jewish hate in the diaspora. You are given a numbered list of \
@@ -203,6 +211,15 @@ studies, or surveys; and stories about a past World Cup or old election. \
 IN SCOPE, by contrast, is a genuinely NEW development in an older case reported now — an \
 arrest, charge, indictment, plea, verdict, or sentencing. When unsure whether the \
 underlying event is recent, leave it out. Favor specific, newly reported incidents.
+
+RE-DATED STORIES: Search feeds sometimes list an old article under a fresh date, so a \
+listed age can lie. Today's date is given with the candidates. If a headline reports as \
+breaking a major event that happened well in the past, it is a re-dated copy: EXCLUDE it \
+no matter how recent its listed age looks, and never make it the siren. In particular, \
+the mass shooting at the Hanukkah event at Bondi Beach, Sydney, happened on December 14, \
+2025: exclude any headline announcing that attack or its casualty toll as news. Genuinely \
+new developments in that case (a plea, verdict, sentencing, or inquiry finding) remain \
+in scope, but must not be presented as a new attack.
 """
 
 SCHEMA = {
@@ -302,6 +319,13 @@ def _relevant(title):
     return any(k in t for k in RELEVANCE_KW)
 
 
+def _blocked(title, link):
+    """True if the story is on the hard kill list (re-dated old news)."""
+    # Bing links carry the target URL percent-encoded; decode so entries can be plain.
+    text = (title + " " + urllib.parse.unquote(link)).lower()
+    return any(k in text for k in BLOCKED_STORIES)
+
+
 def gather():
     seen_titles, seen_links = set(), set()
     candidates = []
@@ -333,6 +357,9 @@ def gather():
                 source = getattr(src, "title", "") if src else ""
             if not source and broad:
                 source = feed_title           # RSS titles lack the "- Publisher" suffix
+            # Kill list: known re-dated old stories the age gate can't catch.
+            if _blocked(title, link):
+                continue
             # Broad outlet feeds carry off-topic content — keep only on-beat headlines.
             if broad and not _relevant(title):
                 continue
@@ -387,8 +414,9 @@ def curate_llm(candidates):
         f"({c['source']}, {age_str(c)})"
         for i, c in enumerate(candidates)
     )
+    today = datetime.now(ZoneInfo("America/New_York")).strftime("%A, %B %-d, %Y")
     user = (
-        "Here are the candidate headlines. Select and rank the in-scope stories and "
+        f"Today is {today}. Here are the candidate headlines. Select and rank the in-scope stories and "
         "pick the siren.\n\n" + listing
     )
 
